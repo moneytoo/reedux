@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Miniflux RSS reader">
+<title>Reedux</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/reedux_icon_pwa.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="font/Roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="font/roboto.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main id="viewport">
+  <div id="track">
+    <section class="col" id="col-feeds">
+      <div class="scroller" id="feeds-scroll">
+        <header class="appbar">
+          <h1>Reedux</h1>
+          <button class="icon-btn" id="btn-settings" data-icon="settings" aria-label="Settings" title="Settings"></button>
+        </header>
+        <div class="row all" id="all-item">
+          <div class="modes">
+            <div class="mode"><span class="name"></span><span class="count"></span></div>
+            <div class="mode"><span class="name"></span><span class="count"></span></div>
+            <div class="mode"><span class="name"></span><span class="count"></span></div>
+          </div>
+        </div>
+        <div id="feed-list"></div>
+      </div>
+    </section>
+    <section class="col" id="col-entries">
+      <div class="scroller" id="entries-scroll">
+        <header class="appbar" id="entries-bar">
+          <button class="icon-btn" id="btn-back" data-icon="arrow_back" aria-label="Back" title="Back"></button>
+          <h1 id="entries-title"><span class="text"></span><span class="sub"></span></h1>
+          <button class="icon-btn" id="btn-sort" data-icon="sort" aria-label="Sort" title="Newest first"></button>
+        </header>
+        <div id="entry-list"></div>
+        <div id="entries-footer"></div>
+      </div>
+    </section>
+    <section class="col" id="col-article">
+      <div id="pager"></div>
+    </section>
+  </div>
+  <div class="resizer"></div>
+  <div class="resizer"></div>
+</main>
+<div class="statusbar"></div>
+</body>
+</html>
