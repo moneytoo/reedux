@@ -5,6 +5,8 @@ import { Scroller } from "./scroll.js";
 const PLAY_URL = "https://play.google.com/store/apps/details?id=app.reedux";
 const PLAY_BADGE = "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png";
 const SITE_URL = "https://dopita.app";
+const GITHUB_URL = "https://github.com/moneytoo/reedux";
+const REDDIT_URL = "https://www.reddit.com/r/Reedux";
 
 const BUILT = "";
 
@@ -185,9 +187,22 @@ export class Dialogs {
     site.href = SITE_URL;
     site.target = "_blank";
     site.rel = "noopener";
-    const signature = h("p", "signature");
-    if (BUILT) signature.append(BUILT, h("br"));
-    signature.append(mail, " • ", site);
+    const social = h("div", "social");
+    for (const [name, label, url] of [["github", "GitHub", GITHUB_URL], ["reddit", "Reddit", REDDIT_URL]]) {
+      const link = h("a", "icon-btn");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.title = label;
+      link.setAttribute("aria-label", label);
+      link.innerHTML = icon(name);
+      social.append(link);
+    }
+    const links = h("p");
+    if (BUILT) links.append(BUILT, " • ");
+    links.append(mail, " • ", site);
+    const signature = h("div", "signature");
+    signature.append(social, links);
     scroll.append(
       h("h2", "section", "Download"),
       download,

@@ -36,6 +36,8 @@ final class Dialogs {
     };
     private static final Pattern CAP = Pattern.compile("\\[(.+?)]");
     private static final String SITE_URL = "https://dopita.app";
+    private static final String GITHUB_URL = "https://github.com/moneytoo/reedux";
+    private static final String REDDIT_URL = "https://www.reddit.com/r/Reedux";
 
     private static final String[][] KEYS = {
             {"J|↓", "Next article"},
@@ -252,26 +254,34 @@ final class Dialogs {
             LinearLayout sign = new LinearLayout(app);
             sign.setOrientation(LinearLayout.VERTICAL);
             sign.setGravity(Gravity.CENTER_HORIZONTAL);
-            sign.setPadding(0, Ui.rem(2), 0, 0);
+            sign.setPadding(0, Ui.rem(1), 0, 0);
             int line = Ui.rem(1.25f), pad = Ui.dp(4);
-            TextView date = text(14, Ui.regular, true);
-            date.setText(BuildConfig.BUILD_DATE);
-            sign.addView(date, new LinearLayout.LayoutParams(WRAP, line));
+            LinearLayout social = new LinearLayout(app);
+            social.addView(Ui.iconButton(app, R.drawable.ic_github, "GitHub", v -> app.openUrl(GITHUB_URL)), new LinearLayout.LayoutParams(Ui.dp(48), Ui.dp(48)));
+            social.addView(Ui.iconButton(app, R.drawable.ic_reddit, "Reddit", v -> app.openUrl(REDDIT_URL)), new LinearLayout.LayoutParams(Ui.dp(48), Ui.dp(48)));
+            sign.addView(social, new LinearLayout.LayoutParams(WRAP, WRAP));
             LinearLayout row = new LinearLayout(app);
             row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView date = text(14, Ui.regular, false);
+            date.setText(BuildConfig.BUILD_DATE);
+            date.setPadding(pad, 0, pad, 0);
+            row.addView(date);
+            row.addView(dot());
             row.addView(link("m@rcel.cz", "mailto:m@rcel.cz", pad), new LinearLayout.LayoutParams(WRAP, line + 2 * pad));
-            TextView dot = text(14, Ui.regular, true);
-            dot.setText("•");
-            row.addView(dot);
+            row.addView(dot());
             row.addView(link("dopita.app", SITE_URL, pad), new LinearLayout.LayoutParams(WRAP, line + 2 * pad));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(WRAP, WRAP);
-            lp.topMargin = -pad;
-            sign.addView(row, lp);
+            sign.addView(row, new LinearLayout.LayoutParams(WRAP, WRAP));
             box.addView(sign, new LinearLayout.LayoutParams(MATCH, WRAP));
         }
 
+        private TextView dot() {
+            TextView t = text(14, Ui.regular, false);
+            t.setText("•");
+            return t;
+        }
+
         private TextView link(String label, String url, int pad) {
-            TextView t = text(14, Ui.regular, true);
+            TextView t = text(14, Ui.regular, false);
             t.setText(label);
             t.setPadding(pad, pad, pad, pad);
             t.setOnClickListener(v -> app.openUrl(url));

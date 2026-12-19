@@ -1105,12 +1105,22 @@ form > .section:first-child {
 }
 
 .signature {
-  margin: 0;
-  padding: 2rem 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 0;
   text-align: center;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--text2);
+  color: var(--text);
+}
+
+.signature p {
+  margin: 0.25rem 0 0;
+}
+
+.social {
+  display: flex;
 }
 
 .signature a {
