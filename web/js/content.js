@@ -128,7 +128,13 @@ export function sanitize(html, base) {
   return frag;
 }
 
-const isWide = (w, h) => w > h && w >= 400;
+const isWide = (w, h, file = w) => w > h && file >= 400;
+
+function srcsetWidth(img) {
+  const sets = img.closest("picture")?.querySelectorAll("[srcset]") || [img];
+  const list = [...sets].flatMap((el) => parseSrcset(el.getAttribute("srcset")));
+  return Math.max(0, ...list.filter((c) => c.unit === "w").map((c) => c.size));
+}
 
 export function prepareMedia(root) {
   for (const img of root.querySelectorAll("img")) {
@@ -138,7 +144,8 @@ export function prepareMedia(root) {
     if (w && h) {
       if (isWide(w, h)) img.classList.add("wide");
     } else {
-      const check = () => isWide(img.naturalWidth, img.naturalHeight) && img.classList.add("wide");
+      const file = srcsetWidth(img) || undefined;
+      const check = () => isWide(img.naturalWidth, img.naturalHeight, file) && img.classList.add("wide");
       if (img.complete && img.naturalWidth) check();
       else img.addEventListener("load", check, { once: true });
     }

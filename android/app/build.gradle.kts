@@ -21,7 +21,7 @@ android {
         applicationId = "app.reedux"
         minSdk = 34
         targetSdk = 37
-        versionCode = 9
+        versionCode = 10
         versionName = "0.$versionCode"
     }
 
